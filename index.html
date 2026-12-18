@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>swatch: the colours in a picture</title>
+<meta name="description" content="Drop in an image and get its palette. k-means in OKLab, in a worker, in your browser.">
+<meta name="theme-color" content="#1b1c1e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'><rect width='1' height='3' fill='%23d9a441'/><rect x='1' width='1' height='3' fill='%232f6f8f'/><rect x='2' width='1' height='3' fill='%23c8553d'/></svg>">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="src/main.js"></script>
+</head>
+<body>
+<header class="top">
+  <span class="mark"><span class="chips" aria-hidden="true"><b></b><b></b><b></b></span>swatch</span>
+  <a class="src" href="https://github.com/FilledDown/swatch">Source</a>
+</header>
+
+<main class="stage">
+  <section class="picture" aria-label="Image">
+    <div class="frame empty" id="frame">
+      <canvas id="base" role="img" aria-label="The image being analysed"></canvas>
+      <canvas id="mask" aria-hidden="true"></canvas>
+    </div>
+    <p class="stats" id="stats" aria-live="polite"></p>
+  </section>
+
+  <section class="side" aria-label="Palette">
+    <ol class="palette" id="palette"></ol>
+
+    <div class="controls">
+      <div class="stepper">
+        <button id="fewer" type="button" aria-label="Fewer colours">&minus;</button>
+        <output id="k" aria-live="polite">6</output>
+        <button id="more" type="button" aria-label="More colours">+</button>
+        <span class="unit">colours</span>
+      </div>
+      <div class="seg" role="group" aria-label="Sort by">
+        <span class="knob" aria-hidden="true"></span>
+        <button type="button" data-sort="share" aria-pressed="true">Amount</button>
+        <button type="button" data-sort="light" aria-pressed="false">Light</button>
+        <button type="button" data-sort="hue" aria-pressed="false">Hue</button>
+      </div>
+    </div>
+
+    <div class="export">
+      <button id="css" type="button">Copy CSS</button>
+      <button id="json" type="button">Copy JSON</button>
+      <span class="note" id="note" role="status"></span>
+    </div>
+  </section>
+</main>
+
+<footer class="bottom">
+  <div class="samples">
+    <button class="sample" type="button" data-src="samples/tessel.webp" aria-label="Voxel terrain"><img src="samples/tessel.webp" alt=""></button>
+    <button class="sample" type="button" data-src="samples/rewinders.webp" aria-label="Fighting game arena"><img src="samples/rewinders.webp" alt=""></button>
+    <button class="sample" type="button" data-src="samples/bodysearch.webp" aria-label="Roblox game scene"><img src="samples/bodysearch.webp" alt=""></button>
+    <button class="sample" type="button" data-src="samples/cave.webp" aria-label="Voxel cave close up"><img src="samples/cave.webp" alt=""></button>
+  </div>
+  <label class="open">Open an image<input id="file" type="file" accept="image/*"></label>
+  <span class="hint">or drop or paste one anywhere</span>
+</footer>
+
+<div class="drop" aria-hidden="true">Let go to read it</div>
+</body>
+</html>
