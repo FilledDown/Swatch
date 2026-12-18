@@ -1,8 +1,8 @@
-# swatch
+# Swatch
 
 Drop in an image and get its color palette: named colors, how much of the picture each one covers, contrast checks, and a full tints-and-shades ramp for any color. Point at a pixel to see which color it belongs to.
 
-**[Open it](https://filleddown.github.io/swatch/)**. Runs entirely in the browser, no build step, no libraries, nothing gets uploaded.
+**[Open it](https://swatch-palette.vercel.app/)**. Runs entirely in the browser, no build step, no libraries, nothing gets uploaded.
 
 ![swatch](docs/screenshot.png)
 
