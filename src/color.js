@@ -46,3 +46,25 @@ export function contrast(c1, c2) {
   const x = lum(c1), y = lum(c2)
   return x > y ? x / y : y / x
 }
+
+export function inGamut(L, a, b) {
+  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3
+  const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3
+  const s = (L - 0.0894841775 * a - 1.2914855480 * b) ** 3
+  const rgb = [
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s,
+  ]
+  return rgb.every((v) => v >= -0.001 && v <= 1.001)
+}
+
+// tints and shades that keep the hue. chroma gets pulled in until the color fits in sRGB
+export function ramp(lab) {
+  const [, a, b] = lab
+  return [0.97, 0.92, 0.84, 0.74, 0.64, 0.54, 0.44, 0.34, 0.25].map((L) => {
+    let k = 1
+    while (k > 0 && !inGamut(L, a * k, b * k)) k -= 0.04
+    return oklabToRgb(L, a * Math.max(k, 0), b * Math.max(k, 0))
+  })
+}
