@@ -37,5 +37,5 @@ Ramps keep the hue and step the lightness, pulling the chroma in until each step
 Tests:
 
 ```
-node --test "tests/*.test.mjs"
+npm test
 ```
