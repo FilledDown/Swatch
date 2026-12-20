@@ -22,15 +22,6 @@ When the palette changes, the chips slide to their new colors instead of popping
 
 Ramps keep the hue and step the lightness, pulling the chroma in until each step fits inside sRGB so nothing clips to a different hue. Names come from the nearest of about 70 named colors, also measured in OKLab.
 
-### files
-| | |
-|---|---|
-| `src/color.js` | sRGB to OKLab, contrast, gamut check, ramps |
-| `src/kmeans.js` | weighted k-means++ with a seeded random generator |
-| `src/worker.js` | decoding, the histogram, labelling every pixel |
-| `src/names.js` | color names |
-| `src/main.js` | the UI |
-
 Tests:
 
 ```
