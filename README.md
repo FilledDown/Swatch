@@ -25,5 +25,4 @@ Ramps keep the hue and step the lightness, pulling the chroma in until each step
 Tests:
 
 ```
-npm test
-```
+npm t
