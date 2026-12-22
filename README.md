@@ -22,4 +22,4 @@ When the palette changes, the chips slide to their new colors instead of popping
 
 Ramps keep the hue and step the lightness, pulling the chroma in until each step fits inside sRGB so nothing clips to a different hue. Names come from the nearest of about 70 named colors, also measured in OKLab.
 
-T
+
