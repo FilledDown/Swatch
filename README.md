@@ -1,5 +1,5 @@
 # Swatch
-s
+
 Drop in an image and get its color palette: named colors, how much of the picture each one covers, contrast checks, and a full tints-and-shades ramp for any color. Point at a pixel to see which color it belongs to.
 
 [Open it](https://swatch-palette.vercel.app/). It all runs in the browser, with no build step and no libraries, and nothing gets uploaded.
