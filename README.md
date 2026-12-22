@@ -2,7 +2,7 @@
 
 Drop in an image and get its color palette: named colors, how much of the picture each one covers, contrast checks, and a full tints-and-shades ramp for any color. Point at a pixel to see which color it belongs to.
 
-[Open it](https://swatch-palette.vercel.app/). It all runs in the browser, with no build step and no libraries, and nothing gets uploaded.
+(https://swatch-palette.vercel.app/). It all runs in the browser, with no build step and no libraries, and nothing gets uploaded.
 
 ![swatch](docs/screenshot.png)
 
@@ -22,4 +22,4 @@ When the palette changes, the chips slide to their new colors instead of popping
 
 Ramps keep the hue and step the lightness, pulling the chroma in until each step fits inside sRGB so nothing clips to a different hue. Names come from the nearest of about 70 named colors, also measured in OKLab.
 
-
+Just a simple small project I built
